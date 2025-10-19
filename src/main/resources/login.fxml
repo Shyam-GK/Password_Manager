@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.passwordmanager.LoginController" spacing="10.0">
+    <children>
+        <Label text="Password Manager" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+        <TextField fx:id="usernameField" promptText="Username" />
+        <PasswordField fx:id="passwordField" promptText="Password" />
+        <Button fx:id="loginButton" onAction="#loginWithPassword" text="Login" />
+        <Button onAction="#loginWithFace" text="🔐 Face Login" />
+        <Button onAction="#loginWithFingerprint" text="👆 Fingerprint" />
+        <Button onAction="#goToSignup" text="Create Account" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

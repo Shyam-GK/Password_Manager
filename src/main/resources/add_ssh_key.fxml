@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" prefWidth="400" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.passwordmanager.AddSSHKeyController">
+    <Label text="Add SSH Key" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+    <Label text="Name"/>
+    <TextField fx:id="nameField" promptText="e.g., GitHub Key"/>
+    <Label text="Private Key"/>
+    <TextField fx:id="privateKeyField"/>
+    <Label text="Public Key"/>
+    <TextField fx:id="publicKeyField"/>
+    <Label text="Host"/>
+    <TextField fx:id="hostField" promptText="e.g., github.com"/>
+    <Label text="Notes"/>
+    <TextArea fx:id="notesField" wrapText="true"/>
+    <CheckBox fx:id="favoriteCheck" text="Favorite"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancel" onAction="#cancel"/>
+        <Button text="Save" onAction="#save" style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="400"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.passwordmanager.AddLoginController">
+
+    <Label text="Add Login" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+
+    <Label text="Name"/>
+    <TextField fx:id="nameField" promptText="e.g., Google"/>
+
+    <Label text="Username"/>
+    <TextField fx:id="usernameField"/>
+
+    <Label text="Password"/>
+    <HBox spacing="5">
+        <PasswordField fx:id="passwordField" HBox.hgrow="ALWAYS"/>
+        <Button text="Generate" onAction="#generatePassword"/>
+    </HBox>
+
+    <Label text="URL"/>
+    <TextField fx:id="urlField" promptText="https://example.com"/>
+
+    <Label text="TOTP"/>
+    <TextField fx:id="totpField"/>
+
+    <Label text="Notes"/>
+    <TextArea fx:id="notesField" wrapText="true"/>
+
+    <CheckBox fx:id="favoriteCheck" text="Favorite"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Save" onAction="#handleSave"
+                style="-fx-background-color: #007bff; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

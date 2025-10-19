@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.passwordmanager.DashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <TextField fx:id="searchField"
+                       promptText="Search vault"
+                       HBox.hgrow="ALWAYS"
+                       onKeyReleased="#handleSearchItems" />
+            <MenuButton text="New" style="-fx-background-color: #007bff; -fx-text-fill: white;">
+                <items>
+                    <MenuItem text="Login" onAction="#handleAddLogin"/>
+                    <MenuItem text="Card" onAction="#handleAddCard"/>
+                    <MenuItem text="Identity" onAction="#handleAddIdentity"/>
+                    <MenuItem text="Note" onAction="#handleAddNote"/>
+                    <MenuItem text="SSH Key" onAction="#handleAddSSH"/>
+                </items>
+            </MenuButton>
+        </HBox>
+    </top>
+
+    <left>
+        <TreeView fx:id="sidebarTree" prefWidth="200" />
+    </left>
+
+    <center>
+        <TableView fx:id="vaultTable">
+            <columns>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="200" />
+                <TableColumn fx:id="typeColumn" text="Type" prefWidth="150" />
+                <TableColumn fx:id="usernameColumn" text="Username/Owner" prefWidth="200" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10">
+            <Button text="Edit" onAction="#editItem"/>
+            <Button text="Delete" onAction="#deleteItem"/>
+            <Button text="Share" onAction="#shareItem"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
